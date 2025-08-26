@@ -1,0 +1,550 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+#loadingScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f7f9;
+    z-index: 1000;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.loader {
+    border: 8px solid #e3e3e3;
+    border-top: 8px solid #ba1b1b;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+header {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    color: #444;
+}
+
+#uploadSection {
+    margin-top: 20px;
+    padding: 30px;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#uploadSection:hover,
+#uploadSection.dragover {
+    border-color: #ba1b1b;
+    background-color: #ffdcdc;
+}
+
+#fileInfo {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+#mainContent {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+section {
+    background-color: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #ba1b1b;
+    border-bottom: 2px solid #e3e3e3;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.filter-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-container label {
+    font-weight: 600;
+    color: #555;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+/* Alinhamento dos botões */
+tr:not(.composition-row) td:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Aplicar a borda inferior na linha completa, exceto para a linha de composição */
+tr:not(.composition-row) {
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #ba1b1b;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover:not(.composition-row) {
+    background-color: #f1f1f1;
+}
+
+/* Remova a borda da célula da composição, o que causava o problema */
+.composition-row td {
+    padding: 0;
+    border-bottom: none;
+}
+
+.composition-container {
+    padding: 20px;
+    background-color: #FFF;
+}
+
+.composition-table {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.composition-table th,
+.composition-table td {
+    font-size: 0.9em;
+    padding: 8px;
+}
+
+.composition-table th {
+    background-color: #ba1b1b;
+    color: white;
+}
+
+.no-data {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+}
+
+.sync-info {
+    font-size: 0.8em;
+    color: #e74c3c;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+#resultsSection {
+    background-color: #f9f9f9;
+    border-left: 5px solid #ba1b1b;
+}
+
+.result-item {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.product-name {
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white;
+    background-color: #888;
+}
+
+.status-badge.ok {
+    background-color: #28a745;
+}
+
+.status-badge.warning {
+    background-color: #ffc107;
+}
+
+.status-badge.not-found {
+    background-color: #dc3545;
+}
+
+.cost-comparison {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.cost-box {
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    border: 1px solid #ddd;
+    flex: 1;
+}
+
+.cost-label {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.cost-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ba1b1b;
+    margin-top: 5px;
+}
+
+.unit-conversion {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.unit-info {
+    font-size: 0.9em;
+    font-style: italic;
+    color: #6c757d;
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 5px;
+}
+
+.page-btn {
+    background-color: #f1f1f1;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: background-color .3s;
+}
+
+.page-btn.active {
+    background-color: #ba1b1b;
+    color: white;
+    border: 1px solid #ba1b1b;
+}
+
+.page-btn:hover:not(.active) {
+    background-color: #ddd;
+}
+
+.page-btn:disabled {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+    color: #6c757d;
+}
+
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+    text-decoration: none;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: #ba1b1b;
+    border-bottom: 2px solid #e3e3e3;
+    padding-bottom: 10px;
+}
+
+.modal-content label {
+    font-weight: 600;
+    color: #555;
+    margin-top: 5px;
+}
+
+.modal-content input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-content input[readonly] {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+}
+
+.modal-content button {
+    margin-top: 15px;
+    padding: 12px;
+    font-size: 1.1em;
+    background-color: #ba1b1b;
+    color: white;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.status-message {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.status-message.success {
+    color: #28a745;
+}
+
+.status-message.error {
+    color: #dc3545;
+}
+
+/* Novo layout de duas colunas */
+.table-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+/* Novo layout de duas colunas */
+.table-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+/* Aumenta o espaço da seção de Produtos Acabados */
+#productsSection {
+    flex: 2;
+    min-width: 450px;
+}
+
+/* Diminui o espaço da seção de Matérias-Primas */
+#mpsSection {
+    flex: 1;
+    min-width: 450px;
+}
+
+/* Para telas menores, as seções se alinham verticalmente */
+@media (max-width: 992px) {
+    #productsSection, #mpsSection {
+        min-width: 100%;
+    }
+}
+
+/* Estilos para os ícones */
+.gg-pen {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    transform: rotate(-45deg) scale(var(--ggs, 1));
+    width: 14px;
+    height: 4px;
+    border-right: 2px solid transparent;
+    box-shadow: 0 0 0 2px, inset -2px 0 0;
+    border-top-right-radius: 1px;
+    border-bottom-right-radius: 1px;
+    margin-right: -2px;
+}
+.gg-pen::after,
+.gg-pen::before {
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    position: absolute;
+}
+.gg-pen::before {
+    background: currentColor;
+    border-left: 0;
+    right: -6px;
+    width: 3px;
+    height: 4px;
+    border-radius: 1px;
+    top: 0;
+}
+.gg-pen::after {
+    width: 8px;
+    height: 7px;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-right: 7px solid;
+    left: -11px;
+    top: -2px;
+}
+
+.gg-push-chevron-down {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    transform: scale(var(--ggs, 1));
+    width: 22px;
+    height: 22px;
+    border: 2px solid transparent;
+    border-radius: 100px;
+    transition: transform 0.3s ease-in-out;
+}
+.gg-push-chevron-down::after,
+.gg-push-chevron-down::before {
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    position: absolute;
+    border-bottom: 2px solid;
+}
+.gg-push-chevron-down::before {
+    bottom: 0;
+    width: 14px;
+    height: 2px;
+    left: 2px;
+}
+.gg-push-chevron-down::after {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+    left: 4px;
+    top: 2px;
+}
+
+/* Adicionando uma classe para rotacionar o chevron */
+.gg-push-chevron-down.rotated {
+    transform: rotate(180deg);
+}
+
+/* Estilos para os botões que contêm os ícones */
+.edit-product-btn,
+.edit-mp-btn,
+.expand-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #000000;
+    transition: color 0.2s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.edit-product-btn:hover,
+.edit-mp-btn:hover,
+.expand-btn:hover {
+    color: #777777;
+}

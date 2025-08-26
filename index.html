@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Custos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loadingScreen">
+        <div class="loader"></div>
+        <p>Conectando ao banco de dados...</p>
+    </div>
+
+    <div id="mainContent" class="hidden">
+        <header>
+            <h1>Painel de Gerenciamento de Custos</h1>
+            <div id="uploadSection">
+                <input type="file" id="xmlFile" accept=".xml" hidden>
+                <p>Arraste e solte o XML aqui ou clique para selecionar</p>
+            </div>
+            <div id="fileInfo" style="display: none;">
+                <p>Arquivo selecionado: <span id="fileName"></span></p>
+            </div>
+        </header>
+
+        <section id="resultsSection" style="display: none;">
+            <h2>Resultados do XML</h2>
+            <div id="resultsContent"></div>
+        </section>
+
+        <div class="table-wrapper">
+            <section id="productsSection">
+                <h2>Produtos Acabados</h2>
+                <div class="filter-container">
+                    <label for="productRefFilter">Filtrar por Ref:</label>
+                    <input type="text" id="productRefFilter" placeholder="Digite a referência do produto">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ref</th>
+                                <th>Descrição</th>
+                                <th>Preço de Venda</th>
+                                <th>Markup</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsBody"></tbody>
+                    </table>
+                </div>
+                <div id="productsPagination" class="pagination-controls"></div>
+            </section>
+
+            <section id="mpsSection">
+                <h2>Matérias-Primas</h2>
+                <div class="filter-container">
+                    <label for="mpRefFilter">Filtrar por Ref:</label>
+                    <input type="text" id="mpRefFilter" placeholder="Digite a referência da MP">
+                    <label for="supplierFilter">Filtrar por Fornecedor:</label>
+                    <select id="supplierFilter">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ref</th>
+                                <th>Fornecedor</th>
+                                <th>Custo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mpsBody"></tbody>
+                    </table>
+                </div>
+                <div id="mpsPagination" class="pagination-controls"></div>
+            </section>
+        </div>
+
+    </div>
+
+    <div id="editProductModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeProductModalBtn">&times;</span>
+            <h3>Editar Produto</h3>
+            <label for="editProductRef">Referência:</label>
+            <input type="text" id="editProductRef" readonly>
+            <label for="editProductDesc">Descrição:</label>
+            <input type="text" id="editProductDesc" readonly>
+            <label for="editProductMarkup">Markup:</label>
+            <input type="number" id="editProductMarkup" step="0.01">
+            <label for="editProductPrice">Preço de Venda:</label>
+            <input type="number" id="editProductPrice" step="0.01">
+            <button id="saveProductBtn">Salvar</button>
+            <p id="editProductStatus" class="status-message"></p>
+        </div>
+    </div>
+
+    <div id="editMpModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" id="closeMpModalBtn">&times;</span>
+            <h3>Editar Custo de Matéria-Prima</h3>
+            <label for="editMpRef">Referência:</label>
+            <input type="text" id="editMpRef" readonly>
+            <label for="editMpSupplier">Fornecedor:</label>
+            <input type="text" id="editMpSupplier" readonly>
+            <label for="editMpCost">Novo Custo:</label>
+            <input type="number" id="editMpCost" step="0.01">
+            <button id="saveMpCostBtn">Salvar</button>
+            <p id="editMpStatus" class="status-message"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
